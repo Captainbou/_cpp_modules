@@ -15,6 +15,7 @@ Ice& Ice::operator=(const Ice &other)
     if (this != &other) {
         type = other.type;
     }
+    return *this;
 }
 
 AMateria *Ice::clone() const

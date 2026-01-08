@@ -11,6 +11,8 @@ public:
     Dog& operator=(const Dog& other);
     ~Dog();
     void makeSound() const;
+    void setIdea();
+    void printIdea() const;
 };
 
 #endif 

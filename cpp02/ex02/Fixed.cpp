@@ -15,7 +15,7 @@ Fixed::Fixed(int i)
 Fixed::Fixed(float f)
 {
     std::cout << "Float constructor called" << std::endl;
-    rawBits = roundf(f * (1<<fractionalBits))  ;
+    rawBits = roundf(f * (1<<fractionalBits));
     return;
 }
 Fixed::Fixed(const Fixed &other)

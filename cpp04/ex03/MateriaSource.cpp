@@ -13,11 +13,27 @@ MateriaSource::MateriaSource()
 
 MateriaSource::MateriaSource(const MateriaSource &src)
 {
+    index = src.index;
+    for (int i = 0; i < index; i++) {
+        delete  materias[i];
+        materias[i] = src.materias[i]->clone();
+    }
+}
+MateriaSource &MateriaSource::operator=(const MateriaSource &src)
+{
+    if(this != &src)
+    {
+        index = src.index;
+        for (int i = 0; i < index; i++) {
+            delete  materias[i];
+            materias[i] = src.materias[i]->clone();
+        }
+    }
+    return *this;
 }
 
 MateriaSource::~MateriaSource()
 {
-    std::cout << "here" << std::endl;
     for (int i = 0; i < index; i++) {
         delete  materias[i];
     }

@@ -3,6 +3,20 @@
 
 int main()
 {
+    // Dog b;
+    // {
+    //     Dog c = b;
+    // }
+    const Dog* j = new Dog();
+    j->printIdea();
+    const Animal *x = new Dog(*j);
+    x->makeSound();
+    x->printIdea();
+    const Animal* i = new Cat();
+    delete j;
+    delete i;
+    x->printIdea();
+    delete x;
     Animal *animal[6];
 
     for (int i = 0; i < 6;i++)
@@ -12,13 +26,10 @@ int main()
         else 
             animal[i] = new Dog();  
     }
+
     for (int i = 0; i < 6; i++) {
     
         delete  animal[i];
     }
-    const Animal* j = new Dog();
-    const Animal* i = new Cat();
-    delete j;//should not create a leak
-    delete i;
     return 0;
 }

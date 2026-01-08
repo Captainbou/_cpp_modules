@@ -1,15 +1,15 @@
-NAME = my_program
+NAME = a.out
 CMP = c++
-CMPFLAGS = -Wall -Wextra -Werror -std=c++11
+CMPFLAGS = -Wall -Wextra -Werror -std=c++98
 SRC =  Animal.cpp Cat.cpp Dog.cpp main.cpp WrongCat.cpp WrongAnimal.cpp
 OBJ = $(SRC:.cpp=.o)
 
 
+$(NAME): $(OBJ)
+	$(CMP) $(CMPFLAGS) $(OBJ) -o $(NAME)
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	$(CMP) $(CMPFLAGS) $(OBJ) -o $(NAME)
 
 Animal.o: Animal.cpp Animal.hpp
 	$(CMP) $(CMPFLAGS) -c $< -o $@
@@ -25,7 +25,7 @@ Dog.o: Dog.cpp Dog.hpp Animal.hpp
 	$(CMP) $(CMPFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ) $(NAME)
+	rm -f $(OBJ) 
 
 fclean : clean
 	rm -f $(NAME)

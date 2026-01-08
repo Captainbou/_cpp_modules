@@ -17,6 +17,7 @@ Cure& Cure::operator=(const Cure &other)
     {
         type = other.type;
     }
+    return *this;
 }
 
 Cure::~Cure()

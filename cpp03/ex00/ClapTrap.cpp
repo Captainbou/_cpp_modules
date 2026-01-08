@@ -67,7 +67,7 @@ void ClapTrap::beRepaired(unsigned int amount)
         return;
     }
     hit_point+=amount;
-    std::cout << "ClapTrap "<<name << " healed " << amount << " hit points!" << std::endl;
+    std::cout << "ClapTrap "<<name << " regained " << amount << " hit points!" << std::endl;
     energy_point--;
 }
 

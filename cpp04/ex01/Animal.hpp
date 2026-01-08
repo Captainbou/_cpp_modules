@@ -11,6 +11,7 @@ public:
     virtual ~Animal();
     virtual void makeSound() const;
     std::string getType() const;
+    virtual void printIdea() const ;
 protected:
     std::string type;
 };

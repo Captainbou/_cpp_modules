@@ -9,8 +9,6 @@ class Character : public ICharacter{
     AMateria *slot[4];
     std::string name;
     int i[4];
-    AMateria *dropped[20];
-    int j;
 public:
     Character();
     Character(const std::string &name);

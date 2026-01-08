@@ -36,3 +36,7 @@ void Animal::makeSound() const
 {
     std::cout << "Animal sound" << std::endl;
 }
+void Animal::printIdea() const 
+{
+    
+}

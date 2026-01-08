@@ -20,6 +20,7 @@ Cat& Cat::operator=(const Cat& other)
     if(this != &other)
     {
         type = other.type;
+        delete brain;
         brain = new Brain(*other.brain);
     }
     return *this;
@@ -34,4 +35,8 @@ Cat::~Cat()
 void Cat::makeSound() const
 {
     std::cout << "growls" << std::endl;
+}
+void Cat::printIdea() const
+{
+    
 }

@@ -6,7 +6,7 @@ int main()
     Point y(6,6);
     Point z(12,0);
 
-    Point  e(6,4);
+    Point  e(6,5);
 
     std::cout << bsp(x,y,z,e) << std::endl;
 }

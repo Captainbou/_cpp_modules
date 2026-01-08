@@ -1,3 +1,4 @@
+#include "Animal.hpp"
 #include "Cat.hpp"
 #include "Dog.hpp"
 
@@ -17,6 +18,7 @@ int main()
     
         delete  animal[i];
     }
-    
+    // Animal a;
+    // a.makeSound();
     return 0;
 }

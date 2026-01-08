@@ -1,46 +1,34 @@
 #include "Character.hpp"
 #include "AMateria.hpp"
-#include <iostream>
+#include "List.hpp"
+
 
 Character::Character()
 {
-    name = "ramdom";
+    name = "random";
     memset(i, 0,4*sizeof(int));
-    j = 0;
 }
 
 Character::Character(const std::string &name)
 {
     setName(name);
     memset(i, 0,4*sizeof(int));
-    j=0;
-}
+}    
 
 Character::~Character() 
 {
-    for (int j =0;j<4 || j < this->j; j++) {
-        if(j<4)
-        {
+    for (int j =0;j<4; j++) {
+        
             if(i[j] == 1)
             {
-                delete slot[j];
+                unequip(j);
             }
-        }
-        if(j < this->j)
-            delete dropped[j];
     }
-        
-
 }
 
 Character::Character(const Character &other)
 {
- 
-    for (int i =0;i<4; i++) {
-        delete  slot[i];
-        slot[i] = other.slot[i]->clone();
-    }
-    name = other.name;
+    *this = other;
 }
 
 Character& Character::operator=(const Character &other)
@@ -50,7 +38,9 @@ Character& Character::operator=(const Character &other)
         for (int i =0;i<4; i++) 
         {
             delete  slot[i];
-            slot[i] = other.slot[i]->clone();
+            if(this->i[i])
+                slot[i] = other.slot[i]->clone();
+            this->i[i] = other.i[i];
         }
         name = other.name;
     }
@@ -69,37 +59,35 @@ void Character::setName(const std::string &name)
 
 void Character::equip(AMateria* m)
 {
-    int j = 0;
+    int y = 0;
     for (int i = 0;i  <4 ;i++)
     {
         if (m == slot[i]) {
             return;
         }
     }
-    while (j < 4) {
-        if(i[j] == 0)
+    while (y < 4) {
+        if(i[y] == 0)
             break;
-        j++;
+        y++;
     }
-    if(j == 4)
+    if(y == 4)
+    {
+        delete m;
         return;
-    std::cout << j << std::endl;
-    slot[j] = m;
-    i[j] = 1;
+    }
+    slot[y] = m;
+    i[y] = 1;
+    
 }
 
 void Character::unequip(int idx)
 {
-    if(j>19)
+    if(idx > 3 || idx < 0)
+        return;
+    if(i[idx])
     {
-        delete dropped[j%20];
-        dropped[j%20] =slot[idx];
-        j++;
-    }
-    else if(i[idx])
-    {
-        dropped[j] = slot[idx];
-        j++;
+        List::addBack(slot[idx]);
     }
     i[idx] = 0;
 }

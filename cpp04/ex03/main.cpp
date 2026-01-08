@@ -4,47 +4,49 @@
 #include "MateriaSource.hpp"
 #include "AMateria.hpp"
 #include "Cure.hpp"
+#include "List.hpp"
 #include <cstdlib>
 
-void gg() {
+
+void g()
+{
     system("leaks a.out");
 }
 int main()
 {
-    atexit(gg);
+
     IMateriaSource* src = new MateriaSource();
     src->learnMateria(new Ice());
     src->learnMateria(new Cure());
-    src->learnMateria(new Cure());
-    src->learnMateria(new Cure());
-    src->learnMateria(new Cure());
-    src->learnMateria(new Cure());
-    src->learnMateria(new Cure());
-    src->learnMateria(new Cure());
-    src->learnMateria(new Cure());
+
     ICharacter* me = new Character("me");
-    ICharacter* mee = new Character("me");
+    ICharacter* bob = new Character("bob");
     AMateria* tmp;
     tmp = src->createMateria("ice");
     me->equip(tmp);
-    tmp = src->createMateria("cure");
+    me->equip(tmp);
+    me->equip(tmp);
+    me->equip(tmp);
+    tmp = src->createMateria("ice");
     me->equip(tmp);
     me->equip(tmp);
     me->equip(tmp);
     me->equip(tmp);
-    
-    ICharacter* bob = new Character("bob");
+    bob->equip(tmp);
+    bob->equip(tmp);
+    bob->equip(tmp);
+    bob->equip(tmp);
+    bob->equip(tmp);
+
     me->use(0, *bob);
-    me->use(1, *bob);
-    me->unequip(0);
-    me->unequip(1);
-    me->unequip(1);
-    me->unequip(1);
-    me->unequip(1);
+
+    
+   
+
+    
     delete bob;
     delete me;
     delete src;
-    delete mee;
-    // system("leaks a.out");
+    List::deleteList();
     return 0;
 }

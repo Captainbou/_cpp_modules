@@ -2,7 +2,7 @@
 
 void AMateria::use(ICharacter& target)
 {
-    std::cout << "usage Amateria" << std::endl;
+    std::cout << "Amateria used on "<< target.getName() << std::endl;
 }
 std::string const & AMateria::getType() const
 {
@@ -11,11 +11,11 @@ std::string const & AMateria::getType() const
 
 AMateria::AMateria(std::string const & type)
 {
-
+    this->type = type;
 }
 AMateria::AMateria(const AMateria &other)
 {
-
+    this->type = other.type;
 }
 AMateria::AMateria()
 {

@@ -1,7 +1,8 @@
 #ifndef HUMANB_HPP
 #define HUMANB_HPP
 #include "Weapon.hpp"
-class HumanB{
+class HumanB
+{
     Weapon *weapon;
     std::string name;
     public:

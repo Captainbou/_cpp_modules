@@ -1,20 +1,17 @@
 #include "Point.hpp"
+#include "Fixed.hpp"
 
-Point::Point()
+Point::Point() : x(0) ,y(0)
 {
-    x.setRawBits(0);
-    y.setRawBits(0);
+    
 }
-Point::Point(const float x,const float y)
+Point::Point(const float x,const float y) : x(x) , y(y)
 {
-    this->x = Fixed(x);
-    this->y = Fixed(y);
 }
 
-Point::Point(const Point &other)
+Point::Point(const Point &other) : x(other.getX()) , y(other.getY())
 {
-    x.setRawBits(other.x.getRawBits());
-    y.setRawBits(other.y.getRawBits());
+
 }
 float Point::getX() const
 {
@@ -26,10 +23,7 @@ float Point::getY() const
 }
 Point &Point::operator=(const Point &other)
 {
-    if (this != &other) {
-        x.setRawBits(other.x.getRawBits());
-        y.setRawBits(other.y.getRawBits());
-    }
+    (void)other;
     return *this;
 }
 

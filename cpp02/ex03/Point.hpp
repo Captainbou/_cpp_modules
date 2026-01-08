@@ -3,8 +3,8 @@
 #include "Fixed.hpp"
 class Point {
 
-     Fixed x;
-     Fixed y;
+    const Fixed x;
+    const Fixed y;
 
 public:
     

@@ -10,7 +10,7 @@ class MateriaSource : public IMateriaSource {
 public:
     MateriaSource();
     MateriaSource(const MateriaSource &src);
-    MateriaSource &operator=(const MateriaSource &rhs);
+    MateriaSource &operator=(const MateriaSource &src);
     ~MateriaSource();
     void learnMateria(AMateria *m) ;
     AMateria *createMateria(const std::string &type) ;
