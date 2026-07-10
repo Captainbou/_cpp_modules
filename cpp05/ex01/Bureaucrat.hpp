@@ -1,5 +1,5 @@
-#pragma once
-
+#ifndef BUREAUCRAT_HPP
+#define BUREAUCRAT_HPP
 #include <iostream>
 class Bureaucrat;
 #include "Form.hpp"
@@ -29,3 +29,4 @@ public:
     void signForm(Form &f);
 };
 std::ostream& operator<<(std::ostream& os,const Bureaucrat &b);
+#endif

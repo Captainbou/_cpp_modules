@@ -16,10 +16,7 @@ Form::Form(const std::string n,bool s,const int gts,const int gtx) : name(n),is_
 
 Form &Form::operator=(const Form &other)
 {
-    if (this != &other) 
-    {
-        is_signed = other.is_signed;
-    }
+    is_signed = other.getState();
     return *this;
 }
 Form::~Form()

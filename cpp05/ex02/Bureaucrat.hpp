@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BUREAUCRAT_HPP
+#define BUREAUCRAT_HPP
 
 #include <iostream>
 class Bureaucrat;
@@ -26,6 +27,8 @@ public:
     int getGrade() const;
     void incrementGrade();
     void decrementGrade();
-    void signForm(Form &f);
+    void signForm(AForm &f);
+    void executeForm(AForm const & form) const;
 };
 std::ostream& operator<<(std::ostream& os,const Bureaucrat &b);
+#endif
