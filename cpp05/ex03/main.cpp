@@ -33,11 +33,12 @@ int main()
     Intern someRandomIntern;
     AForm* rrf;
     
-    rrf = someRandomIntern.makeForm("rest", "Bender");
+    rrf = someRandomIntern.makeForm("robotomy request", "Bender");
     if(rrf)
     {
         hamid.signForm(*rrf);
         jhon.executeForm(*rrf);
+        delete rrf;
     }
     
 }

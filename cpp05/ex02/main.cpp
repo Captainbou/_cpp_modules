@@ -1,33 +1,103 @@
-#include "PresidentialPardonForm.hpp"
-#include "RobotomyRequestForm.hpp"
-#include "ShrubberyCreationForm.hpp"
-#include "AForm.hpp"
+#include <iostream>
 #include "Bureaucrat.hpp"
+#include "AForm.hpp"
+#include "ShrubberyCreationForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "PresidentialPardonForm.hpp"
 
 int main()
 {
-    Bureaucrat hamid("hamid",1);
-    Bureaucrat jhon("jhon",150);
+    std::cout << "\n-----------------------------------------------------" << std::endl;
+    std::cout << "          TEST 1: SHRUBBERY CREATION FORM" << std::endl;
+    std::cout << "          (Sign: 145, Exec: 137)" << std::endl;
+    std::cout << "-----------------------------------------------------" << std::endl;
+    
+    try {
+        Bureaucrat gardener("Gardener", 130);
+        ShrubberyCreationForm bush("Home");
 
-    AForm *form = new ShrubberyCreationForm("foo");
-    jhon.executeForm(*form);
-    jhon.signForm(*form);
-    jhon.executeForm(*form);
-    hamid.signForm(*form);
-    hamid.executeForm(*form);
-    delete form;
-    form = new RobotomyRequestForm("foo");
-    jhon.signForm(*form);
-    jhon.executeForm(*form);
-    hamid.signForm(*form);
-    hamid.executeForm(*form);
-    delete form;
-    form = new PresidentialPardonForm("foo");
-    jhon.signForm(*form);
-    jhon.executeForm(*form);
-    hamid.signForm(*form);
-    hamid.executeForm(*form);
-    delete form;
-    
-    
+        std::cout << gardener << std::endl;
+        std::cout << bush << std::endl;
+
+        gardener.signForm(bush);
+        gardener.executeForm(bush);
+        std::cout << "--> [CHECK]: A file named 'Home_shrubbery' should exist now." << std::endl;
+    }
+    catch (std::exception &e) {
+        std::cout << "Exception: " << e.what() << std::endl;
+    }
+
+    std::cout << "\n-----------------------------------------------------" << std::endl;
+    std::cout << "          TEST 2: ROBOTOMY REQUEST FORM" << std::endl;
+    std::cout << "          (Sign: 72, Exec: 45)" << std::endl;
+    std::cout << "-----------------------------------------------------" << std::endl;
+
+    try {
+        Bureaucrat tech("TechBro", 40);
+        RobotomyRequestForm robot("Bender");
+
+        std::cout << tech << std::endl;
+        std::cout << robot << std::endl;
+
+        tech.signForm(robot);
+        
+        std::cout << "\n[Executing 4 times to check 50% randomness]:" << std::endl;
+        tech.executeForm(robot);
+        tech.executeForm(robot);
+        tech.executeForm(robot);
+        tech.executeForm(robot);
+    }
+    catch (std::exception &e) {
+        std::cout << "Exception: " << e.what() << std::endl;
+    }
+
+
+    std::cout << "\n-----------------------------------------------------" << std::endl;
+    std::cout << "          TEST 3: PRESIDENTIAL PARDON FORM" << std::endl;
+    std::cout << "          (Sign: 25, Exec: 5)" << std::endl;
+    std::cout << "-----------------------------------------------------" << std::endl;
+
+    try {
+        Bureaucrat president("Zaphod", 4);
+        PresidentialPardonForm mercy("Arthur Dent");
+
+        std::cout << president << std::endl;
+        std::cout << mercy << std::endl;
+
+        president.signForm(mercy);
+        president.executeForm(mercy);
+    }
+    catch (std::exception &e) {
+        std::cout << "Exception: " << e.what() << std::endl;
+    }
+
+    std::cout << "\n-----------------------------------------------------" << std::endl;
+    std::cout << "          TEST 4: FAILURE CASES (Exceptions)" << std::endl;
+    std::cout << "-----------------------------------------------------" << std::endl;
+
+    try {
+        std::cout << "\n[A] Attempting to execute unsigned form:" << std::endl;
+        Bureaucrat boss("Boss", 1);
+        ShrubberyCreationForm unsignedForm("Target");
+
+        boss.executeForm(unsignedForm);
+    }
+    catch (std::exception &e) {
+        std::cout << "Expected Exception: " << e.what() << std::endl;
+    }
+
+    try {
+        std::cout << "\n[B] Attempting to execute with low grade:" << std::endl;
+        Bureaucrat intern("Intern", 140);
+        ShrubberyCreationForm hardWork("Garden");
+
+        intern.signForm(hardWork);
+        std::cout << "Signed successfully. Now executing..." << std::endl;
+        intern.executeForm(hardWork);
+    }
+    catch (std::exception &e) {
+        std::cout << "Expected Exception: " << e.what() << std::endl;
+    }
+
+    return 0;
 }

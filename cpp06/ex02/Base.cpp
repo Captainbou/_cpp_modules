@@ -2,8 +2,7 @@
 #include "A.hpp"
 #include "B.hpp"
 #include "C.hpp"
-#include <cstdlib>
-#include <exception>
+
 
 // Destructor
 Base::~Base(void)
@@ -14,7 +13,6 @@ Base::~Base(void)
 
 Base * generate(void)
 {
-    std::srand(std::time(0));
     int n = std::rand() % 3;
 
     switch (n) {

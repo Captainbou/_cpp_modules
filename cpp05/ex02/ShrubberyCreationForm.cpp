@@ -4,7 +4,7 @@
 #include <iostream>
 #include <fstream>
 
-ShrubberyCreationForm::ShrubberyCreationForm()
+ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm",false,145,137)
 {
 
 }
@@ -27,7 +27,10 @@ ShrubberyCreationForm::~ShrubberyCreationForm()
 
 ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm &other) 
 {
-    target = other.getTarget();
+    if (this != &other) {
+    
+        target = other.getTarget();
+    }
     return *this;
 }
 

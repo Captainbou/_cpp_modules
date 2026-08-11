@@ -4,7 +4,7 @@
 #include <iostream>
 #include <fstream>
 
-PresidentialPardonForm::PresidentialPardonForm()
+PresidentialPardonForm::PresidentialPardonForm() : AForm("PresidentialPardonForm",false,25,5)
 {
 
 }
@@ -27,7 +27,9 @@ PresidentialPardonForm::~PresidentialPardonForm()
 
 PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPardonForm &other) 
 {
-    target = other.getTarget();
+    if (this != &other) {
+        target = other.getTarget();
+    }
     return *this;
 }
 

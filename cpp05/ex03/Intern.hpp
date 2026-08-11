@@ -7,7 +7,7 @@ class Intern
 {
     AForm* (Intern::*arr[3])(std::string);
     public:
-        Intern(void);
+        Intern();
         Intern(const Intern& other);
         Intern &operator=(const Intern &other);
         ~Intern();

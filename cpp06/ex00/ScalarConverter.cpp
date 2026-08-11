@@ -1,13 +1,4 @@
 #include "ScalarConverter.hpp"
-#include <cctype>
-#include <cstddef>
-#include <iomanip>
-#include <ios>
-#include <limits>
-#include <ostream>
-#include <sstream>
-#include <string>
-
 
 ScalarConverter::ScalarConverter(void)
 {
@@ -89,8 +80,8 @@ void toChar(std::string str)
     char c = static_cast<char>(str[0]);
 
     int to_int = static_cast<int>(c);
-    double to_double = static_cast<float>(c);
-    float to_float = static_cast<double>(c);
+    double to_double = static_cast<double>(c);
+    float to_float = static_cast<float>(c);
 
     std::cout << "char: " << c << std::endl
               << "int: " << to_int << std::endl

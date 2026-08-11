@@ -1,12 +1,16 @@
 #include "RobotomyRequestForm.hpp"
 #include "Bureaucrat.hpp"
-#include <exception>
 
+
+
+RobotomyRequestForm::RobotomyRequestForm() :  AForm("RobotomyRequestForm",false,72,45)
+{
+}
 RobotomyRequestForm::RobotomyRequestForm(const std::string &target) :  AForm("RobotomyRequestForm",false,72,45)
 {
     this->target = target;
 }
-RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &other)
+RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &other) : AForm(other.getName(), other.getState(), other.getGradeToSign(), other.getGradeToExecute())
 {
     target = other.target;
 }
@@ -16,7 +20,10 @@ RobotomyRequestForm::~RobotomyRequestForm()
 }
 RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &other)
 {
-    this->target = other.target;
+    if (this != &other) {
+        this->target = other.target;
+    
+    }
     return *this; 
 }
 void RobotomyRequestForm::execution() const

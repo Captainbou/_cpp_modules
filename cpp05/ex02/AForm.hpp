@@ -36,7 +36,7 @@ class AForm
     void beSigned(const Bureaucrat &b);
     void checkIfCanExecute(const Bureaucrat &b) const;
     void checkIfSigned() const;
-    virtual void execute(Bureaucrat const & executor) const;
+    void execute(Bureaucrat const & executor) const;
     virtual void execution() const = 0;
 };
 std::ostream &operator<<(std::ostream &os,const AForm &f);

@@ -1,6 +1,6 @@
 #include "Bureaucrat.hpp"
 
-Bureaucrat::Bureaucrat() : name("unkown")
+Bureaucrat::Bureaucrat() : name("unknown")
 {
     grade = 150;
 }
