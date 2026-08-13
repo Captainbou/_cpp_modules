@@ -2,26 +2,28 @@
 #include "MutantStack.hpp"
 
 
-int main() {
-    MutantStack<int,std::deque<int> > myStack;
-
-    myStack.push(5);
-    myStack.push(17);
-    myStack.push(42);
-    myStack.push(1337);
-
-    std::cout << "Top element is: " << myStack.top() << std::endl;
-    std::cout << "Stack size is: " << myStack.size() << std::endl;
-    std::cout << "Iterating through the stack (bottom to top): ";
-    
-    MutantStack<int>::iterator it = myStack.begin();
-    MutantStack<int>::iterator it_end = myStack.end();
-
-    while (it != it_end) {
-        std::cout << *it << " ";
-        ++it;
+int main()
+{
+    MutantStack<int> mstack;
+    mstack.push(5);
+    mstack.push(17);
+    std::cout << mstack.top() << std::endl;
+    mstack.pop();
+    std::cout << mstack.size() << std::endl;
+    mstack.push(3);
+    mstack.push(5);
+    mstack.push(737);
+    //[...]
+    mstack.push(0);
+    MutantStack<int>::iterator it = mstack.begin();
+    MutantStack<int>::iterator ite = mstack.end();
+    ++it;
+    --it;
+    while (it != ite)
+    {
+    std::cout << *it << std::endl;
+    ++it;
     }
-    std::cout << std::endl;
-
+    std::stack<int> s(mstack);
     return 0;
 }

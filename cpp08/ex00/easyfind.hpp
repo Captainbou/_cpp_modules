@@ -1,27 +1,35 @@
 #ifndef EASYFIND_HPP
 # define EASYFIND_HPP
-
-#include <algorithm>
+#include <sstream>
 #include <stdexcept>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 
-template <typename T> int easyfind(T& container ,int val)
+template <typename T>
+typename  T::iterator easyfind(T& container ,int val)
 {
     typename T::iterator it;
     it = std::find(container.begin(),container.end(),val);
+    std::stringstream ss;
+    ss << val;
     if (it == container.end()) {
-        return 0;
+        throw std::runtime_error(ss.str() +" Not Found");
     }
-    return 1;
+    return it;
 }
 
-template <typename T> int easyfind(const T& container ,int val)
+template <typename T> 
+typename T::const_iterator easyfind(const T& container ,int val)
 {
     typename T::const_iterator it;
     it = std::find(container.begin(),container.end(),val);
+    std::stringstream ss;
+    ss << val;
     if (it == container.end()) {
-        return 0;
+        throw std::runtime_error(ss.str() +" Not Found");
     }
-    return 1;
+    return it;
 }
 
 #endif

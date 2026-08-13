@@ -7,7 +7,6 @@ class Span
 {
     unsigned int N;
     std::vector<int> data;
-    unsigned int current;
     public:
         Span(void);
         Span(unsigned int N);

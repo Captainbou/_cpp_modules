@@ -1,6 +1,9 @@
 #include "easyfind.hpp"
-#include <vector>
-#include <iostream>
+#include <exception>
+#include <iterator>
+#include <map>
+
+
 int main()
 {
     std::vector<int> arr;
@@ -8,14 +11,14 @@ int main()
     for (size_t i = 0; i < 10;i++) {
         arr.push_back(i);
     }
-
-    if (easyfind(arr,2)) {
-        std::cout << "value : 2 is found" << std::endl;  
+    try {
+        std::cout << *easyfind(arr,2) << " found" << std::endl;
+    } catch (std::exception &e) {
+        std::cout << e.what() << std::endl;
     }
+     
     
-    if (easyfind(arr,100)) {
-        std::cout << "value : 100 is found" << std::endl;  
-    }
-    else
-        std::cout << "value : 100 is not found" << std::endl;  
+    
 }
+
+

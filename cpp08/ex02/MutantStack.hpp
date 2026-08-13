@@ -19,7 +19,7 @@ class MutantStack : public std::stack<T,Container>
         }
         return *this;
     };
-    virtual ~MutantStack(){};
+    ~MutantStack(){};
     iterator begin()
     {
         return this->c.begin();
