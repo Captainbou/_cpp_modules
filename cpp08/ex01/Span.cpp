@@ -8,14 +8,12 @@
 
 Span::Span(void)
 {
-    N=0;
-    return ;
+    N = 0;
 }
 
 Span::Span(unsigned int N)
 {
     this->N = N;
-
 }
 
 void Span::addNumber(int num)
@@ -58,18 +56,6 @@ int Span::shortestSpan()
     return s_dif;
 }
 
-unsigned int Span::size()
-{
-    if (data.size() < N) {
-        return data.size();
-    }
-    return N;
-}
-
-void Span::addMultiple(int arr[],int num)
-{
-    
-}
 
 Span::Span(const Span &other)
 {

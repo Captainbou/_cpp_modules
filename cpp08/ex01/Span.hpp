@@ -1,6 +1,8 @@
 #ifndef SPAN_HPP
 # define SPAN_HPP
 # include <iostream>
+#include <iterator>
+#include <stdexcept>
 #include <vector>
 
 class Span
@@ -17,8 +19,14 @@ class Span
         void addNumber(int);
         int longestSpan();
         int shortestSpan();
-        void addMultiple(int arr[],int num);
-        unsigned int size();
+        template <typename T>
+        void addMultiple(T begin , T end)
+        {
+            if (data.size() + std::distance(begin, end) > N) {
+                throw std::runtime_error("range is bigger than the span size");
+            }
+            data.insert(data.end(),begin,end);
+        }
 };
 
 #endif

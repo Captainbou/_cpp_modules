@@ -1,4 +1,5 @@
 #include "Span.hpp"
+#include <deque>
 #include <iostream>
 
 int main()
@@ -9,11 +10,13 @@ int main()
     sp.addNumber(17);
     sp.addNumber(9);
     sp.addNumber(11);
-    int arr[5] = {1 ,85 ,56 ,7 ,2}; 
-    sp.addMultiple(arr,5);
-    for (unsigned int i = 0;i < sp.size();i++) {
-        std::cout << "index i : " << i << " value : "<<sp[i] << std::endl;
-    }
+    std::deque<int> dq;
+    dq.push_back(1);
+    dq.push_back(2);
+    dq.push_back(3);
+    dq.push_back(4);
+    sp.addMultiple(dq.begin(),dq.end());
+    
     std::cout << "shortest span : " << sp.shortestSpan() << std::endl;
     std::cout << "longest span : " << sp.longestSpan() << std::endl;
     return 0;
