@@ -28,11 +28,11 @@ class MutantStack : public std::stack<T,Container>
     {
         return this->c.end();
     }
-    iterator begin() const
+    const_iterator begin() const
     {
         return this->c.begin();
     }
-    iterator end() const
+    const_iterator end() const
     {
         return this->c.end();
     }

@@ -1,10 +1,11 @@
 #ifndef BITCOINEXCHANGE_HPP
 # define BITCOINEXCHANGE_HPP
 #include <iostream>
+#include <algorithm>
+#include <sstream>
 #include <fstream>
 #include <map>
 class BitcoinExchange {
-    int valInt;
     float valFloat;
     std::string selectedDate;
     std::map<std::string,float> data;

@@ -1,10 +1,6 @@
 #include "Span.hpp"
 #include <algorithm>
-#include <cstdint>
-#include <cstdlib>
-#include <iterator>
-#include <stdexcept>
-#include <vector>
+
 
 Span::Span(void)
 {
@@ -46,7 +42,7 @@ int Span::shortestSpan()
     if(data.size() < 2)
         throw std::runtime_error("insufficient number of elements");
     std::sort(data.begin(),data.end());
-    int s_dif = INT32_MAX;
+    int s_dif = INT_MAX;
     for (unsigned int i = 0; i < data.size() - 1; i++) {
         int dif = data[i+1] - data[i];
         if (dif < s_dif) {

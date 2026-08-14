@@ -4,7 +4,7 @@
 #include <iterator>
 #include <stdexcept>
 #include <vector>
-
+#include <climits>
 class Span
 {
     unsigned int N;
