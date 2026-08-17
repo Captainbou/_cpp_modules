@@ -9,8 +9,8 @@ class BitcoinExchange {
     float valFloat;
     std::string selectedDate;
     std::map<std::string,float> data;
-    std::map<std::string,float>::iterator it;
     public:
+    
         BitcoinExchange();
         BitcoinExchange(std::ifstream & file ,std::ifstream &data_file);
         BitcoinExchange(const BitcoinExchange &other);

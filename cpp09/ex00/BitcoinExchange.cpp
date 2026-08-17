@@ -1,4 +1,5 @@
 #include "BitcoinExchange.hpp"
+#include <stdexcept>
 
 
 
@@ -22,7 +23,7 @@ void BitcoinExchange::checkDate(std::string str)
     if (ss.fail()) {
         throw std::runtime_error("bad input => " + str);
     }
-    if (year < 2009 || year > 2022) {
+    if (year > 2022) {
         throw std::runtime_error("bad input => " + str);
     }
     if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
@@ -41,9 +42,6 @@ void BitcoinExchange::checkDate(std::string str)
     }
     ss >> day;
     if (ss.fail() || !ss.eof() || day < 1 || day > daysInMonth[month - 1]) {
-        throw std::runtime_error("bad input => " + str);
-    }
-    if (day == 1 && year == 2009 && month == 1) {
         throw std::runtime_error("bad input => " + str);
     }
     selectedDate = str;
@@ -101,8 +99,12 @@ BitcoinExchange::BitcoinExchange(std::ifstream & input,std::ifstream &data_file)
             checkDate(datePart);
             std::getline(ss,valPart);
             checkValue(valPart);
+            std::map<std::string,float>::iterator it;
             it = data.lower_bound(selectedDate);
-            if (it != data.begin() && it->first != selectedDate) {
+            if (it == data.begin() && it->first != selectedDate) {
+                throw std::runtime_error(datePart+" => no data available");
+            }
+            if (it != data.begin() || it->first != selectedDate) {
                 it--;
             }
             std::cout << datePart << " => " << valPart << " = " << it->second * valFloat << std::endl;
