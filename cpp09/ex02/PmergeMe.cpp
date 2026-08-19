@@ -116,7 +116,7 @@ std::vector<int> PmergeMe::mergeInsertSort(std::vector<int> seq)
         mainChain.insert(mainChain.begin(),sortedfollowers[0]);
     }
 
-    std::vector<int> js = generateJacobsthal(pr.pairs.size());
+    std::vector<int> js = generateJacobsthal(sortedfollowers.size());
 
     size_t last_inserted_count = 1;
     for (size_t i = 3; i < js.size(); i++) {
