@@ -36,6 +36,7 @@ class PmergeMe
         std::vector<int> mergeInsertSort(std::vector<int> seq);
         void binaryInsert(std::vector<int> &chain, int value, size_t upperBound);
 
+
         // --- deque pipeline helpers (mirror the above once vector works) ---
         // TODO: struct/PairResult-equivalent for deque
         // TODO: mergeInsertSort for deque

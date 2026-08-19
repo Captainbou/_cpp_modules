@@ -1,4 +1,8 @@
 #include "PmergeMe.hpp"
+#include <cstddef>
+#include <iostream>
+#include <utility>
+#include <vector>
 
 PmergeMe::PmergeMe() {}
 
@@ -47,13 +51,45 @@ PmergeMe::PairResult PmergeMe::buildPairs(const std::vector<int> &seq)
     return result;
 }
 
-void PmergeMe::binaryInsert(std::vector<int> &chain, int value, size_t upperBound)
+// void PmergeMe::binaryInsert(std::vector<int> &chain, int value, size_t upperBound)
+// {
+//     (void)chain;
+//     (void)value;
+//     (void)upperBound;
+//     // TODO: standard binary search for insertion point within [0, upperBound),
+//     // then chain.insert(chain.begin() + pos, value);
+// }
+
+int getFollower(int leader, const std::vector<std::pair<int, int> > &pairs,std::vector<bool> &used)
 {
-    (void)chain;
-    (void)value;
-    (void)upperBound;
-    // TODO: standard binary search for insertion point within [0, upperBound),
-    // then chain.insert(chain.begin() + pos, value);
+
+    int selected = 0;
+    for (size_t i = 0; i < pairs.size(); i++) {
+        if (!used[i] && pairs[i].first == leader) {
+            selected = pairs[i].second;
+            used[i] = true;
+            break;
+        }
+    }
+    return selected;
+}
+
+std::vector<int> generateJacobsthal(int limit)
+{
+    std::vector<int> sequence;
+    sequence.push_back(0);
+    sequence.push_back(1);
+    
+    int i = 2;
+    while (true)
+    {
+        int nextJacobsthal = sequence[i - 1] + 2 * sequence[i - 2];
+        sequence.push_back(nextJacobsthal);
+        if (nextJacobsthal >= limit)
+            break;
+        i++;
+    }
+    return sequence;
 }
 
 std::vector<int> PmergeMe::mergeInsertSort(std::vector<int> seq)
@@ -68,19 +104,41 @@ std::vector<int> PmergeMe::mergeInsertSort(std::vector<int> seq)
         leaders.push_back(pr.pairs[i].first);
 
     std::vector<int> sortedLeaders = mergeInsertSort(leaders);
+    std::vector<int> sortedfollowers;
+    std::vector<bool> used(pr.pairs.size(),false);
 
-    // TODO: rebuild pr.pairs order to match sortedLeaders
-    // (match each sortedLeaders[i] back to its original pair, since pr.pairs
-    // is still in the *original pairing order*, not sorted order)
-        
-    std::vector<int> mainChain = sortedLeaders;
+    for (size_t i = 0; i < sortedLeaders.size(); i++) {
+        sortedfollowers.push_back(getFollower(sortedLeaders[i],pr.pairs,used));
+    }
 
-    // TODO: insert followers into mainChain using binaryInsert,
-    // ideally in Jacobsthal order (start with left-to-right for correctness first)
+    std::vector<int> mainChain = sortedLeaders; 
+    if (!sortedfollowers.empty()) {
+        mainChain.insert(mainChain.begin(),sortedfollowers[0]);
+    }
 
-    if (pr.hasLeftover)
-    {
-        // TODO: binaryInsert(mainChain, pr.leftover, mainChain.size());
+    std::vector<int> js = generateJacobsthal(pr.pairs.size());
+
+    size_t last_inserted_count = 1;
+    for (size_t i = 3; i < js.size(); i++) {
+        size_t current_count = js[i];
+        if (current_count > sortedfollowers.size()) {
+            current_count = sortedfollowers.size();
+        }
+        for (size_t j = current_count; j > last_inserted_count; j--) {
+            
+            size_t follower_index = j - 1; 
+
+            std::vector<int>::iterator it;
+            it = std::lower_bound(mainChain.begin(), mainChain.end(), sortedfollowers[follower_index]);
+            mainChain.insert(it, sortedfollowers[follower_index]);
+        }
+        last_inserted_count = current_count; 
+    }
+
+    if (pr.hasLeftover) {
+        std::vector<int>::iterator it;
+        it = std::lower_bound(mainChain.begin(), mainChain.end(), pr.leftover);
+        mainChain.insert(it, pr.leftover);
     }
 
     return mainChain;
@@ -89,6 +147,14 @@ std::vector<int> PmergeMe::mergeInsertSort(std::vector<int> seq)
 void PmergeMe::sortVector()
 {
     sortedVector = mergeInsertSort(tmp);
+
+    for (size_t i =0; i < sortedVector.size(); i++) {
+        std::cout << sortedVector[i];
+        if (i < sortedVector.size() -1) {
+            std::cout << ' ';
+        }
+    }
+    std::cout << std::endl;
 }
 
 // ---------- deque pipeline ----------
