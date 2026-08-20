@@ -31,9 +31,17 @@ class PmergeMe
             bool hasLeftover;
             int  leftover;
         };
+        struct PairResultDQ
+        {
+            std::deque<std::pair<int,int> > pairs;
+            bool hasLeftover;
+            int  leftover;
+        };
 
         PairResult buildPairs(const std::vector<int> &seq);
+        PairResultDQ buildPairs(const std::deque<int> &seq);
         std::vector<int> mergeInsertSort(std::vector<int> seq);
+        std::deque<int> mergeInsertSort(std::deque<int> seq);
         void binaryInsert(std::vector<int> &chain, int value, size_t upperBound);
 
 
