@@ -42,13 +42,7 @@ class PmergeMe
         PairResultDQ buildPairs(const std::deque<int> &seq);
         std::vector<int> mergeInsertSort(std::vector<int> seq);
         std::deque<int> mergeInsertSort(std::deque<int> seq);
-        void binaryInsert(std::vector<int> &chain, int value, size_t upperBound);
 
-
-        // --- deque pipeline helpers (mirror the above once vector works) ---
-        // TODO: struct/PairResult-equivalent for deque
-        // TODO: mergeInsertSort for deque
-        // TODO: binaryInsert for deque
 };
 
 #endif
