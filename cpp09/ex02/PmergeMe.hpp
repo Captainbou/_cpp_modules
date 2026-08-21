@@ -5,13 +5,15 @@
 #include <vector>
 #include <utility>
 #include <iostream>
+#include <algorithm>
+#include <cstdlib>
 
 class PmergeMe
 {
     public:
         std::vector<int> tmp;   
         std::deque<int>  tmp1;  
-
+        
         std::vector<int> sortedVector;
         std::deque<int>  sortedDeque; 
 
@@ -20,8 +22,8 @@ class PmergeMe
         PmergeMe &operator=(const PmergeMe &o);
         ~PmergeMe();
 
-        void sortVector();
-        void sortDeque();
+        void sortVector(int ac, char **av);
+        void sortDeque(int ac, char **av);
 
     private:
         

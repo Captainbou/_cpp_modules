@@ -1,4 +1,5 @@
 #include "PmergeMe.hpp"
+
 #include <cstddef>
 #include <deque>
 #include <iostream>
@@ -55,8 +56,8 @@ PmergeMe::PairResult PmergeMe::buildPairs(const std::vector<int> &seq)
 
 int getFollower(int leader, const std::vector<std::pair<int, int> > &pairs,std::vector<bool> &used)
 {
-
     int selected = 0;
+
     for (size_t i = 0; i < pairs.size(); i++) {
         if (!used[i] && pairs[i].first == leader) {
             selected = pairs[i].second;
@@ -110,22 +111,25 @@ std::vector<int> PmergeMe::mergeInsertSort(std::vector<int> seq)
     }
 
     std::vector<int> js = generateJacobsthal(sortedfollowers.size());
-
+    for(size_t i = 0; i < js.size();i++)
+    {
+        std::cout << js[i] << " " ; 
+    }
+    std::cout << std::endl;
     size_t last_inserted_count = 1;
     for (size_t i = 3; i < js.size(); i++) {
         size_t current_count = js[i];
+        std::cout << "current_count: " << current_count << std::endl;
         if (current_count > sortedfollowers.size()) {
             current_count = sortedfollowers.size();
         }
         for (size_t j = current_count; j > last_inserted_count; j--) {
-            
-            size_t follower_index = j - 1; 
-
             std::vector<int>::iterator it;
-            it = std::lower_bound(mainChain.begin(), mainChain.end(), sortedfollowers[follower_index]);
-            mainChain.insert(it, sortedfollowers[follower_index]);
+            it = std::lower_bound(mainChain.begin(), mainChain.end(), sortedfollowers[j-1]);
+            mainChain.insert(it, sortedfollowers[j-1]);
+            std::cout << "Inserted: " << sortedfollowers[j-1] << std::endl;
         }
-        last_inserted_count = current_count; 
+        last_inserted_count = current_count;
     }
 
     if (pr.hasLeftover) {
@@ -137,17 +141,13 @@ std::vector<int> PmergeMe::mergeInsertSort(std::vector<int> seq)
     return mainChain;
 }
 
-void PmergeMe::sortVector()
+void PmergeMe::sortVector(int ac, char **av)
 {
-    sortedVector = mergeInsertSort(tmp);
-
-    for (size_t i =0; i < sortedVector.size(); i++) {
-        std::cout << sortedVector[i];
-        if (i < sortedVector.size() -1) {
-            std::cout << ' ';
-        }
+    for(int i = 1; i < ac; i++)
+    {
+        tmp.push_back(atoi(av[i]));
     }
-    std::cout << std::endl;
+    sortedVector = mergeInsertSort(tmp);
 }
 
 //deque
@@ -197,9 +197,9 @@ std::deque<int> generateJacobsthalDQ(int limit)
     sequence.push_back(1);
     
     int i = 2;
-    while (true)
+    while (1)
     {
-        int nextJacobsthal = sequence[i - 1] + 2 * sequence[i - 2];
+        int nextJacobsthal = sequence[i-1] + 2 * sequence[i-2];
         sequence.push_back(nextJacobsthal);
         if (nextJacobsthal >= limit)
             break;
@@ -241,12 +241,9 @@ std::deque<int> PmergeMe::mergeInsertSort(std::deque<int> seq)
             current_count = sortedfollowers.size();
         }
         for (size_t j = current_count; j > last_inserted_count; j--) {
-            
-            size_t follower_index = j - 1; 
-
             std::deque<int>::iterator it;
-            it = std::lower_bound(mainChain.begin(), mainChain.end(), sortedfollowers[follower_index]);
-            mainChain.insert(it, sortedfollowers[follower_index]);
+            it = std::lower_bound(mainChain.begin(), mainChain.end(), sortedfollowers[j-1]);
+            mainChain.insert(it, sortedfollowers[j-1]);
         }
         last_inserted_count = current_count; 
     }
@@ -260,15 +257,12 @@ std::deque<int> PmergeMe::mergeInsertSort(std::deque<int> seq)
     return mainChain;
 }
 
-void PmergeMe::sortDeque()
+void PmergeMe::sortDeque(int ac, char **av)
 {
-    sortedDeque = mergeInsertSort(tmp1);
-
-    for (size_t i =0; i < sortedDeque.size(); i++) {
-        std::cout << sortedDeque[i];
-        if (i < sortedDeque.size() -1) {
-            std::cout << ' ';
-        }
+    
+    for(int i = 1; i < ac; i++)
+    {
+        tmp1.push_back(atoi(av[i]));
     }
-    std::cout << std::endl;
+    sortedDeque = mergeInsertSort(tmp1);
 }
